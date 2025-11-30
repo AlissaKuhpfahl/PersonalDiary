@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import NavBar from "../Components/NavBar.jsx";
+import Footer from "../Components/Footer.jsx";
 
 function MainLayout() {
   return (
@@ -9,7 +10,7 @@ function MainLayout() {
         <NavBar />
       </header>
       <Outlet context={null} />
-      <footer></footer>
+      <Footer />
     </>
   );
 }

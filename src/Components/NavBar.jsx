@@ -5,7 +5,7 @@ function NavBar() {
     <>
       <div className="navbar shadow-md">
         <div className="flex-1">
-          <a className="btn btn-ghost text-xl">Shadow Diary</a>
+          <a className="btn btn-ghost text-xl">Personal Diary</a>
         </div>
 
         <nav className="flex-none">
