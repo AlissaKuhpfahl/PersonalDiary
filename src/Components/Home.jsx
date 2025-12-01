@@ -1,3 +1,4 @@
+import { FormDiaryEntryReact } from "./FormDiaryEntryReact";
 import { ModalDialog } from "./ModalDialog";
 import { useState } from "react";
 
@@ -10,7 +11,8 @@ export default function Home() {
         <h1 className="font-bold text-2xl">No Diary Entries Yet... 😕</h1>
         <span>Make your first entry with the New-Entry-Button</span>
       </div>
-      <ModalDialog />
+      {/* <ModalDialog modalActive={modalActive}  /> */}
+      <FormDiaryEntryReact />
     </>
   );
 }
