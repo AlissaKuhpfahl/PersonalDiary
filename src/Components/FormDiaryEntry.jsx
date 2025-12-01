@@ -1,17 +1,21 @@
-// const weekDays = [
-//   "Sunday",
-//   "Monday",
-//   "Tuesday",
-//   "Wednesday",
-//   "Thursday",
-//   "Friday",
-//   "Saturday",
-// ];
-
 // let uuid = self.crypto.randomUUID();
 // console.log(uuid); // for example "36b8f84d-df4e-4d49-b662-bcde71a8764f"
+import React from "react";
 
 export function FormDiaryEntry() {
+  function submitHandler(event) {
+    const dialogElement = document.getElementById("my_modal_4");
+    console.log("Event");
+    event.preventDefault();
+    console.log(dialogElement);
+    if (event.nativeEvent.submitter.name == "btn-cancel") {
+      dialogElement.close();
+    }
+    // dialogElement.close();
+
+    console.log("element", event.nativeEvent.submitter.name);
+  }
+
   return (
     <>
       <dialog id="my_modal_4" className="modal">
@@ -19,7 +23,7 @@ export function FormDiaryEntry() {
           <h3 className="font-bold text-center text-lg">New Diary Entry</h3>
 
           <div className="modal-action justify-center">
-            <form method="dialog">
+            <form method="dialog" action="" onSubmit={submitHandler}>
               <label className="floating-label mb-4">
                 <input
                   type="date"
@@ -58,8 +62,22 @@ export function FormDiaryEntry() {
               </label>
               {/* if there is a button, it will close the modal */}
               <div className="flex justify-end">
-                <button className="btn">Add Entry</button>
-                <button className="btn">Cancel</button>
+                <button
+                  className="btn"
+                  type="submit"
+                  name="btn-add"
+                  id="btn-add"
+                >
+                  Add Entry
+                </button>
+                <button
+                  className="btn"
+                  type="submit"
+                  name="btn-cancel"
+                  id="btn-cancel"
+                >
+                  Cancel
+                </button>
               </div>
             </form>
           </div>
