@@ -12,7 +12,7 @@ export default function Home() {
         <span>Make your first entry with the New-Entry-Button</span>
       </div>
       {/* <ModalDialog modalActive={modalActive}  /> */}
-      <FormDiaryEntryReact />
+      {/* <FormDiaryEntryReact /> */}
     </>
   );
 }

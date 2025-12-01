@@ -1,39 +1,20 @@
 // let uuid = self.crypto.randomUUID();
 // console.log(uuid); // for example "36b8f84d-df4e-4d49-b662-bcde71a8764f"
-import React from "react";
 
-const modalStyles = {
-  position: "fixed",
-  top: "20%",
-  left: "30%",
-  // background: "white",
-  padding: "20px",
-  border: "1px solid black",
-};
+export function FormDiaryEntryReact({ setIsModalActive }) {
+  function submitHandler(event) {
+    event.preventDefault();
 
-export function FormDiaryEntryReact() {
-  // function submitHandler(event) {
-  //   const dialogElement = document.getElementById("my_modal_4");
-  //   console.log("Event");
-  //   event.preventDefault();
-  //   console.log(dialogElement);
-  //   if (event.nativeEvent.submitter.name == "btn-cancel") {
-  //     dialogElement.close();
-  //   }
-  //   // dialogElement.close();
-
-  //   console.log("element", event.nativeEvent.submitter.name);
-  // }
+    console.log("element", event.nativeEvent.submitter.name);
+  }
 
   return (
     <>
-      {/* <div className="w-11/12 max-w-5xl"> */}
-      {/* <div style={modalStyles}> */}
-      <div className="fixed top-25 right-20 bg-primary left-20 border border-gray-300 rounded-sm p-5">
+      <div className="fixed top-25 left-55 right-20 bg-primary w-[50%] border border-gray-300 rounded-sm p-5">
         <h3 className="font-bold text-center text-lg">- New Diary Entry -</h3>
 
         <div className="justify-center">
-          <form method="dialog" action="">
+          <form method="dialog" action="" onSubmit={submitHandler}>
             <label className="floating-label mb-4 mt-4">
               <input
                 type="date"
@@ -65,7 +46,7 @@ export function FormDiaryEntryReact() {
                 id="dContent"
                 name="dContnent"
                 rows="10"
-                cols="50"
+                cols="35"
                 placeholder="Diary Content"
               />
               <span>Diary Content</span>
@@ -77,7 +58,10 @@ export function FormDiaryEntryReact() {
               </button>
               <button
                 className="btn"
-                type="submit"
+                onClick={() => {
+                  setIsModalActive(false);
+                }}
+                type="button"
                 name="btn-cancel"
                 id="btn-cancel"
               >

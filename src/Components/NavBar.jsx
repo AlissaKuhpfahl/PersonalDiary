@@ -1,6 +1,9 @@
 import { NavLink, Link } from "react-router";
+import { useState } from "react";
+import { FormDiaryEntryReact } from "./FormDiaryEntryReact";
 
 function NavBar() {
+  const [isModalActive, setIsModalActive] = useState(false);
   return (
     <>
       <div className="navbar shadow-md">
@@ -10,23 +13,21 @@ function NavBar() {
 
         <nav className="flex-none">
           <ul className="menu font-bold menu-horizontal px-1">
-            {/* <li>
-              <NavLink to="/">Home</NavLink>
-            </li> */}
             <li>
-              {/* Open the modal using document.getElementById('ID').showModal() method */}
               <button
                 className="btn"
-                onClick={() =>
-                  document.getElementById("my_modal_4").showModal()
-                }
+                onClick={() => {
+                  setIsModalActive(true);
+                }}
               >
-                New Entry
+                ➕ New Entry
               </button>
-              {/* <Link to="add">add</Link> */}
             </li>
           </ul>
         </nav>
+        {isModalActive ? (
+          <FormDiaryEntryReact setIsModalActive={setIsModalActive} />
+        ) : null}
       </div>
     </>
   );
