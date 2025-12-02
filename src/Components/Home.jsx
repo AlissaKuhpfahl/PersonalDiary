@@ -1,9 +1,9 @@
 import { FormDiaryEntryReact } from "./FormDiaryEntryReact";
-import { ModalDialog } from "./ModalDialog";
-import { useState } from "react";
+import { DiaryContext } from "../Contexts/DiaryContext";
+import { useContext } from "react";
 
 export default function Home() {
-  const [modalActive, setModalActice] = useState(false);
+  const { isModalActive, setIsModalActive } = useContext(DiaryContext);
 
   return (
     <>
@@ -11,8 +11,9 @@ export default function Home() {
         <h1 className="font-bold text-2xl">No Diary Entries Yet... 😕</h1>
         <span>Make your first entry with the New-Entry-Button</span>
       </div>
-      {/* <ModalDialog modalActive={modalActive}  /> */}
-      {/* <FormDiaryEntryReact /> */}
+      {isModalActive ? (
+        <FormDiaryEntryReact setIsModalActive={setIsModalActive} />
+      ) : null}
     </>
   );
 }

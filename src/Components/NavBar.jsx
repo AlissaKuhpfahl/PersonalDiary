@@ -1,11 +1,12 @@
 import { NavLink, Link } from "react-router";
-import { useState } from "react";
-import { FormDiaryEntryReact } from "./FormDiaryEntryReact";
+import { useContext } from "react";
+import { DiaryContext } from "../Contexts/DiaryContext";
 
 function NavBar() {
-  const [isModalActive, setIsModalActive] = useState(false);
+  // const [isModalActive, setIsModalActive] = useState(false);
+  const { setIsModalActive } = useContext(DiaryContext);
   return (
-    <>
+    <header>
       <div className="navbar shadow-md">
         <div className="flex-1">
           <a className="btn btn-ghost text-xl">Personal Diary</a>
@@ -25,11 +26,8 @@ function NavBar() {
             </li>
           </ul>
         </nav>
-        {isModalActive ? (
-          <FormDiaryEntryReact setIsModalActive={setIsModalActive} />
-        ) : null}
       </div>
-    </>
+    </header>
   );
 }
 

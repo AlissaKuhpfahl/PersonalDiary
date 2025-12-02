@@ -1,6 +1,6 @@
 import { createContext, useState } from "react";
 
-export const DiaryContext = createContext();
+export const DiaryContext = createContext(null);
 
 export default function DiaryContextProvider({ children }) {
   const [isModalActive, setIsModalActive] = useState(false);

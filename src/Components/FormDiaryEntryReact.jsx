@@ -10,7 +10,7 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
 
   return (
     <>
-      <div className="fixed top-25 left-55 right-20 bg-primary w-[50%] border border-gray-300 rounded-sm p-5">
+      <div className="fixed top-25 left-55 right-20 bg-secondary w-[50%] border border-gray-300 rounded-sm p-5">
         <h3 className="font-bold text-center text-lg">- New Diary Entry -</h3>
 
         <div className="justify-center">
