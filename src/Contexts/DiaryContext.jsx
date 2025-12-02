@@ -4,9 +4,20 @@ export const DiaryContext = createContext(null);
 
 export default function DiaryContextProvider({ children }) {
   const [isModalActive, setIsModalActive] = useState(false);
+  const [diaryEntries, setDiaryEntries] = useState(() => {
+    let lSEntries = localStorage.getItem("diaryEntries");
+    return lSEntries === null ? [] : JSON.parse(lSEntries);
+  });
 
   return (
-    <DiaryContext value={{ isModalActive, setIsModalActive }}>
+    <DiaryContext
+      value={{
+        isModalActive,
+        setIsModalActive,
+        diaryEntries,
+        setDiaryEntries,
+      }}
+    >
       {children}
     </DiaryContext>
   );

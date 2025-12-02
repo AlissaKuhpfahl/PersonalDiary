@@ -3,7 +3,10 @@ import { DiaryContext } from "../Contexts/DiaryContext";
 import { useContext } from "react";
 
 export default function Home() {
-  const { isModalActive, setIsModalActive } = useContext(DiaryContext);
+  const { isModalActive, setIsModalActive, diaryEntries, setDiaryEntries } =
+    useContext(DiaryContext);
+
+  console.log(diaryEntries);
 
   return (
     <>
@@ -14,6 +17,7 @@ export default function Home() {
       {isModalActive ? (
         <FormDiaryEntryReact setIsModalActive={setIsModalActive} />
       ) : null}
+      {diaryEntries != null ? <p>diaryEntries</p> : null}
     </>
   );
 }
