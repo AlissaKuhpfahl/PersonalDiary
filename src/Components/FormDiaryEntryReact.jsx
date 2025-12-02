@@ -12,14 +12,14 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
   function submitHandler(event) {
     event.preventDefault();
 
-    console.log(diaryEntries);
-
     const diaryEntry = newDiaryEntry(
       event.target.dDate.value,
       event.target.dTitle.value,
       event.target.dImageUrl.value,
       event.target.dContent.value
     );
+
+    console.log(diaryEntry);
 
     setDiaryEntries((prev) => {
       const updatedDiary = [{ diaryEntry }, ...prev];
@@ -28,7 +28,6 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
       return updatedDiary;
     });
 
-    console.log(diaryEntry);
     console.log("element", event.nativeEvent.submitter.name);
 
     setIsModalActive(false);
@@ -65,7 +64,7 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
               <input
                 type="url"
                 name="dImageUrl"
-                value="https://www.de.de"
+                defaultValue="https://picsum.photos/id/237/200/300"
                 placeholder="Image URL"
                 className="input input-md"
               />
