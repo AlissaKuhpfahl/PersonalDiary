@@ -1,0 +1,8 @@
+.diaryNavBar {
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-vanilla) 0%,
+    var(--color-secondary) 45%,
+    var(--color-skyblue) 80%
+  );
+}

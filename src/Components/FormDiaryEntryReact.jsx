@@ -4,10 +4,6 @@ import { newDiaryEntry } from "../Contexts/diaryHelper";
 import { DiaryContext } from "../Contexts/DiaryContext";
 import { useContext } from "react";
 
-// function storeDiaryEntries(diaryObject) {
-//   const dEntries = localStorage.getItem("diaryEntries");
-// }
-
 export function FormDiaryEntryReact({ setIsModalActive }) {
   function submitHandler(event) {
     event.preventDefault();
@@ -16,7 +12,7 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
       event.target.dDate.value,
       event.target.dTitle.value,
       event.target.dImageUrl.value,
-      event.target.dContent.value
+      event.target.dContent.value,
     );
 
     console.log(diaryEntry);
@@ -37,7 +33,7 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
 
   return (
     <>
-      <div className="fixed top-25 left-35 right-20 bg-secondary w-[50%] border border-gray-300 rounded-sm p-5">
+      <div className="fixed inset-y-1/4 inset-x-1/4 max-h-1/2 max-w-1/2 bg-linear-to-tl from-violet-500 to-fuchsia-700 border border-gray-300 rounded-sm p-5">
         <h3 className="font-bold text-center text-lg">- New Diary Entry -</h3>
 
         <div className="justify-center">
@@ -73,14 +69,13 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
 
             <label className="floating-label">
               <textarea
-                className="border border-gray-300 rounded-sm"
+                className="textarea"
                 id="dContent"
                 name="dContnent"
                 rows="10"
                 cols="35"
-                placeholder="Diary Content"
               />
-              <span>Diary Content</span>
+              <span>Diary Entry</span>
             </label>
 
             <div className="flex justify-end gap-1.5 mt-5">

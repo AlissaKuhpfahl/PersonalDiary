@@ -1,3 +1,9 @@
 export function newDiaryEntry(date, title, imageUrl, dContent) {
-  return { date: date, title: title, imageUrl: imageUrl, dContent: dContent };
+  return {
+    uniqueId: crypto.randomUUID(),
+    date: date,
+    title: title,
+    imageUrl: imageUrl,
+    dContent: dContent,
+  };
 }

@@ -7,13 +7,14 @@ function NavBar() {
   const { setIsModalActive } = useContext(DiaryContext);
   return (
     <header>
-      <div className="navbar shadow-md">
-        <div className="flex-1">
-          <a className="btn btn-ghost text-xl">Personal Diary</a>
+      <div className="navbar shadow-md bg-linear-to-tl from-violet-700 to-fuchsia-400">
+        <div className="flex-1 font-[Meow_Script]">
+          <a className="btn btn-ghost text-3xl">Web Diary</a>
         </div>
 
         <nav className="flex-none">
           <ul className="menu font-bold menu-horizontal px-1">
+            <menu className="menu menu-horizontal btn mx-1">Menu</menu>
             <li>
               <button
                 className="btn"
