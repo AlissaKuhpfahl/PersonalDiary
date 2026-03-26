@@ -1,4 +1,4 @@
-import { FormDiaryEntryReact } from "./FormDiaryEntryReact";
+import { FormDiaryEntryReact } from "./FormDiaryEntryReact.tsx";
 import { DiaryContext } from "../Contexts/DiaryContext";
 import { useContext } from "react";
 import DiaryCard from "./DiaryCard";
@@ -37,7 +37,7 @@ export default function Home() {
             Letzte 30 Tage
           </h1>
         </aside> */}
-        {/* {diaryEntries.length === 0 ? (
+        {diaryEntries.length === 0 ? (
           <div className="flex flex-col h-150 items-center justify-center">
             <h1 className="font-bold text-2xl">No Diary Entries Yet... 🫢</h1>
           </div>
@@ -48,7 +48,7 @@ export default function Home() {
             </h1>
             <DiaryCard />
           </div>
-        )} */}
+        )}
 
         {isModalActive ? (
           <FormDiaryEntryReact setIsModalActive={setIsModalActive} />

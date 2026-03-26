@@ -1,25 +1,11 @@
-import { createContext, useState } from "react";
+import { createContext } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
-export const DiaryContext = createContext(null);
+type DiaryContextType = {
+  isModalActive: boolean;
+  setIsModalActive: Dispatch<SetStateAction<boolean>>;
+  diaryEntries: any[];
+  setDiaryEntries: Dispatch<SetStateAction<any[]>>;
+};
 
-export default function DiaryContextProvider({ children }) {
-  const [isModalActive, setIsModalActive] = useState(false);
-  const [diaryEntries, setDiaryEntries] = useState(() => {
-    let lSEntries = localStorage.getItem("diaryEntries");
-    return lSEntries === null ? [] : JSON.parse(lSEntries);
-  });
-
-  return (
-    <DiaryContext
-      value={{
-        isModalActive,
-        setIsModalActive,
-        diaryEntries,
-        setDiaryEntries,
-      }}
-    >
-      {children}
-    </DiaryContext>
-  );
-}
+export const DiaryContext = createContext<DiaryContextType | null>(null);

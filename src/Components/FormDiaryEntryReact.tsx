@@ -1,7 +1,7 @@
 // let uuid = self.crypto.randomUUID();
 // console.log(uuid); // for example "36b8f84d-df4e-4d49-b662-bcde71a8764f"
-import { newDiaryEntry } from "../Contexts/diaryHelper";
-import { DiaryContext } from "../Contexts/DiaryContext";
+import { newDiaryEntry } from "../Contexts/diaryHelper.js";
+import { DiaryContext } from "../Contexts/DiaryContext.tsx";
 import { useContext } from "react";
 
 export function FormDiaryEntryReact({ setIsModalActive }) {
@@ -72,8 +72,8 @@ export function FormDiaryEntryReact({ setIsModalActive }) {
                 className="textarea"
                 id="dContent"
                 name="dContnent"
-                rows="10"
-                cols="35"
+                rows={10}
+                cols={35}
               />
               <span>Diary Entry</span>
             </label>

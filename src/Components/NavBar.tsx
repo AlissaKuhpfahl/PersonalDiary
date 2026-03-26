@@ -1,10 +1,16 @@
-import { NavLink, Link } from "react-router";
+// import { NavLink, Link } from "react-router";
 import { useContext } from "react";
-import { DiaryContext } from "../Contexts/DiaryContext";
+import { DiaryContext } from "../Contexts/DiaryContext.tsx";
 
 function NavBar() {
   // const [isModalActive, setIsModalActive] = useState(false);
-  const { setIsModalActive } = useContext(DiaryContext);
+
+  const diaryContext = useContext(DiaryContext);
+  if (!diaryContext) {
+    throw new Error("DiaryContext is not available");
+  }
+  const { setIsModalActive } = diaryContext;
+
   return (
     <header>
       <div className="navbar shadow-md bg-linear-to-tl from-violet-700 to-fuchsia-400">

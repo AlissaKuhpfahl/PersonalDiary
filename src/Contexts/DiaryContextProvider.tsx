@@ -1,8 +1,8 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { DiaryContext } from "./DiaryContext.tsx";
 
-export const DiaryContext = createContext(null);
-
-export default function DiaryContextProvider({ children }) {
+export function DiaryContextProvider({ children }: { children: ReactNode }) {
   const [isModalActive, setIsModalActive] = useState(false);
   const [diaryEntries, setDiaryEntries] = useState(() => {
     let lSEntries = localStorage.getItem("diaryEntries");
@@ -10,7 +10,7 @@ export default function DiaryContextProvider({ children }) {
   });
 
   return (
-    <DiaryContext
+    <DiaryContext.Provider
       value={{
         isModalActive,
         setIsModalActive,
@@ -19,6 +19,6 @@ export default function DiaryContextProvider({ children }) {
       }}
     >
       {children}
-    </DiaryContext>
+    </DiaryContext.Provider>
   );
 }
