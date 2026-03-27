@@ -1,8 +1,7 @@
 import "./App.css";
 import { Route, Routes } from "react-router";
-import Home from "./Components/Home";
+import Home from "./Pages/Home";
 import MainLayout from "./Layouts/MainLayout";
-import { ModalDialog } from "./Components/ModalDialog";
 
 function App() {
   return (

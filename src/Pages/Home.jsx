@@ -1,7 +1,7 @@
-import { FormDiaryEntryReact } from "./FormDiaryEntryReact.tsx";
-import { DiaryContext } from "../Contexts/DiaryContext";
+import { FormDiaryEntryReact } from "../Components/FormDiaryEntryReact.tsx";
+import { DiaryContext } from "../Contexts/DiaryContext.tsx";
 import { useContext } from "react";
-import DiaryCard from "./DiaryCard";
+import DiaryCard from "../Components/DiaryCard.jsx";
 
 export default function Home() {
   const { isModalActive, setIsModalActive, diaryEntries, setDiaryEntries } =
